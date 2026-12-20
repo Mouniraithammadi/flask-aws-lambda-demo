@@ -24,3 +24,11 @@ curl -i "https://your-endpoint.example.com/"
 ```
 
 Expect **HTTP 200** and the same HTML you saw locally. To verify that a new deployment is live, change a heading in `hello.html`, redeploy, and check for the updated heading in the response.
+
+## Where to look if the responses differ
+
+[application.py](application.py) defines the Flask object and [templates/hello.html](templates/hello.html) provides the response body. If the deployed URL returns a routing error, check the HTTP path forwarded by the adapter. If Flask reports a missing template, inspect the deployment package for the `templates/` directory.
+
+---
+
+**Topics** · [python](https://github.com/topics/python) · [flask](https://github.com/topics/flask) · [aws-lambda](https://github.com/topics/aws-lambda) · [serverless](https://github.com/topics/serverless)
