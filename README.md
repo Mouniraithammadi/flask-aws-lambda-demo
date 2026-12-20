@@ -1,12 +1,26 @@
-# Minimal Flask Template App
+# Flask on AWS Lambda
 
-Follow a browser request from the root URL to a rendered HTML template. The app exposes a Flask object named `application` in `application.py`.
+A small Flask app for testing an AWS Lambda deployment. A single route, `GET /`, renders `hello.html` so you can compare the page served locally with the one returned by your deployed endpoint.
 
 ## Run locally
+
+From the project root, install the dependencies and start Flask.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m flask --app application:application run
 ```
 
-Open http://127.0.0.1:5000/ and look for the page rendered from `hello.html`. Edit a heading in the template and reload to see the change.
+Open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) and check that the page loads.
+
+## Test the Lambda deployment
+
+The local command starts Flask on your machine. To test Lambda, first deploy the app with a handler or adapter that forwards HTTP requests to the Flask object named `application` in `application.py`. Include `hello.html` in the deployment package.
+
+Replace the URL below with the deployed root endpoint and run the request.
+
+```bash
+curl -i "https://your-endpoint.example.com/"
+```
+
+Expect **HTTP 200** and the same HTML you saw locally. To verify that a new deployment is live, change a heading in `hello.html`, redeploy, and check for the updated heading in the response.
